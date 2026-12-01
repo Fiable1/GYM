@@ -207,6 +207,28 @@ export class LeadService {
     if (existingUser) {
       const existingMember = await this.memberRepo.findOne({ where: { userId: existingUser.id } as any });
       if (existingMember) return { memberId: existingMember.id, userId: existingUser.id, reused: true };
+
+      const member = await this.memberRepo.save(
+        this.memberRepo.create({
+          tenantId,
+          userId: existingUser.id,
+          goals: lead.goal || undefined,
+          status: 'ACTIVE',
+          totalVisits: 0,
+        }),
+      );
+
+      await this.credentialRepo.save(
+        this.credentialRepo.create({
+          tenantId,
+          memberId: member.id,
+          type: 'QR',
+          credentialValue: `PF-MEMBER-${Math.floor(1000 + Math.random() * 9000)}`,
+          isActive: true,
+        } as any),
+      );
+
+      return { memberId: member.id, userId: existingUser.id, reused: true };
     }
 
     const [firstName, ...rest] = lead.name.split(/\s+/);

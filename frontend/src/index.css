@@ -581,20 +581,47 @@ tr:hover td {
 
 .search-input {
   position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
 }
 
 .search-input svg {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-muted);
   width: 16px;
   height: 16px;
+  pointer-events: none;
+  transition: color var(--transition);
 }
 
-.search-input input {
-  padding-left: 36px;
+.search-input-field {
+  width: 100%;
+  padding: 10px 14px 10px 40px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.search-input-field::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input-field:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-light);
+  background: var(--bg-card);
+}
+
+.search-input:focus-within svg {
+  color: var(--accent);
 }
 
 .modal-overlay {
